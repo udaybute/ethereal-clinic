@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Play, ShieldCheck, Star, BadgeCheck, Zap } from "lucide-react";
-
+import heroimage from "../../../public/images/hero/hero-image.svg";
 const trustBadges = [
   { icon: ShieldCheck, label: "Board Certified 2024" },
   { icon: Star, label: "Top-Rated Clinic" },
@@ -134,7 +134,7 @@ export default function Hero() {
             {/* Main image card */}
             <div className="relative z-10 rounded-[2.5rem] overflow-hidden shadow-[0_40px_80px_rgba(0,71,141,0.15)]">
               <Image
-                src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=800&q=80"
+                src={heroimage}
                 alt="Professional doctors in modern clinical setting"
                 width={600}
                 height={720}
