@@ -1,26 +1,141 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* ─── The Ethereal Clinic Design Tokens ─── */
+
+  /* Colors */
+  --color-primary: #00478d;
+  --color-primary-container: #005eb8;
+  --color-primary-fixed: #d6e3ff;
+  --color-primary-fixed-dim: #a9c7ff;
+
+  --color-secondary: #416371;
+  --color-secondary-fixed: #c4e8f8;
+  --color-secondary-fixed-dim: #a9ccdb;
+  --color-secondary-container: #c4e8f8;
+
+  --color-tertiary: #00523b;
+  --color-tertiary-fixed: #9df4ce;
+  --color-tertiary-fixed-dim: #82d7b3;
+  --color-tertiary-container: #026d50;
+
+  --color-surface: #f8f9fa;
+  --color-surface-bright: #f8f9fa;
+  --color-surface-dim: #d9dadb;
+  --color-surface-variant: #e1e3e4;
+  --color-surface-container: #edeeef;
+  --color-surface-container-low: #f3f4f5;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-high: #e7e8e9;
+  --color-surface-container-highest: #e1e3e4;
+
+  --color-on-primary: #ffffff;
+  --color-on-secondary: #ffffff;
+  --color-on-tertiary: #ffffff;
+  --color-on-surface: #191c1d;
+  --color-on-surface-variant: #424752;
+  --color-on-background: #191c1d;
+  --color-on-primary-fixed: #001b3d;
+  --color-on-tertiary-fixed: #002115;
+  --color-on-tertiary-fixed-variant: #00513a;
+
+  --color-outline: #727783;
+  --color-outline-variant: #c2c6d4;
+  --color-background: #f8f9fa;
+  --color-inverse-surface: #2e3132;
+  --color-inverse-on-surface: #f0f1f2;
+  --color-inverse-primary: #a9c7ff;
+  --color-surface-tint: #005db6;
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+
+  /* Fonts */
+  --font-manrope: var(--font-manrope-var), "Manrope", sans-serif;
+  --font-inter: var(--font-inter-var), "Inter", sans-serif;
+  --font-sans: var(--font-inter-var), "Inter", sans-serif;
+
+  /* Border Radius */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  --radius-3xl: 2.5rem;
+  --radius-4xl: 3rem;
+
+  /* Shadows */
+  --shadow-ambient: 0px 20px 40px rgba(25, 28, 29, 0.06);
+  --shadow-ambient-md: 0px 10px 30px rgba(25, 28, 29, 0.08);
+  --shadow-ambient-lg: 0px 30px 60px rgba(25, 28, 29, 0.10);
+  --shadow-glass: 0 8px 32px rgba(0, 71, 141, 0.08);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ─── Base Reset ─── */
+*, *::before, *::after { box-sizing: border-box; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter-var), "Inter", sans-serif;
+  background-color: #f8f9fa;
+  color: #191c1d;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-manrope-var), "Manrope", sans-serif;
+}
+
+/* ─── Utilities ─── */
+@utility glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+@utility glass-dark {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@utility gradient-text {
+  background: linear-gradient(135deg, #00478d, #005eb8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@utility shadow-ambient {
+  box-shadow: 0px 20px 40px rgba(25, 28, 29, 0.06);
+}
+
+@utility chip-peace {
+  background: #9df4ce;
+  color: #002115;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+/* ─── Custom Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f3f4f5; }
+::-webkit-scrollbar-thumb { background: #c2c6d4; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #416371; }
+
+/* ─── Selection ─── */
+::selection { background: #d6e3ff; color: #001b3d; }
+
+/* ─── Focus ─── */
+:focus-visible { outline: 2px solid #00478d; outline-offset: 2px; border-radius: 4px; }
