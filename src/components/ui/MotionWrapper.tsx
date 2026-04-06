@@ -67,6 +67,7 @@ import {
   type Variants,
   type HTMLMotionProps,
   type MotionValue,
+  type UseInViewOptions,
 } from "framer-motion";
 import { cn } from "@/lib/utils";
 
@@ -98,7 +99,7 @@ export function useInViewTrigger(
   const ref    = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, {
     once:   options.once   ?? true,
-    margin: (options.margin ?? "-10% 0px") as Parameters<typeof useInView>[1]["margin"],
+    margin: (options.margin ?? "-10% 0px") as UseInViewOptions["margin"],
     amount: options.amount ?? 0,
   });
   return { ref, inView };
@@ -167,7 +168,7 @@ export function FadeIn({
   margin = "-10% 0px",
 }: FadeInProps) {
   const ref     = useRef<HTMLDivElement>(null);
-  const inView  = useInView(ref, { once, margin: margin as Parameters<typeof useInView>[1]["margin"] });
+  const inView  = useInView(ref, { once, margin: margin as UseInViewOptions["margin"]});
   const reduced = useReducedMotion();
 
   const initial = reduced
@@ -220,7 +221,7 @@ export function BlurIn({
   margin = "-10% 0px",
 }: BlurInProps) {
   const ref     = useRef<HTMLDivElement>(null);
-  const inView  = useInView(ref, { once, margin: margin as Parameters<typeof useInView>[1]["margin"] });
+  const inView  = useInView(ref, { once, margin: margin as UseInViewOptions["margin"]});
   const reduced = useReducedMotion();
 
   return (
@@ -266,7 +267,7 @@ export function ScaleIn({
   margin = "-10% 0px",
 }: ScaleInProps) {
   const ref     = useRef<HTMLDivElement>(null);
-  const inView  = useInView(ref, { once, margin: margin as Parameters<typeof useInView>[1]["margin"] });
+  const inView  = useInView(ref, { once, margin: margin as UseInViewOptions["margin"]});
   const reduced = useReducedMotion();
 
   return (
@@ -316,7 +317,7 @@ export function SlideReveal({
   margin = "-5% 0px",
 }: SlideRevealProps) {
   const ref     = useRef<HTMLDivElement>(null);
-  const inView  = useInView(ref, { once, margin: margin as Parameters<typeof useInView>[1]["margin"] });
+  const inView  = useInView(ref, { once, margin: margin as UseInViewOptions["margin"]});
   const reduced = useReducedMotion();
   const clip    = CLIP_MAP[direction];
 
@@ -357,7 +358,7 @@ export function RotateIn({
   margin = "-10% 0px",
 }: RotateInProps) {
   const ref     = useRef<HTMLDivElement>(null);
-  const inView  = useInView(ref, { once, margin: margin as Parameters<typeof useInView>[1]["margin"] });
+  const inView  = useInView(ref, { once, margin: margin as UseInViewOptions["margin"]});
   const reduced = useReducedMotion();
 
   return (
@@ -400,7 +401,7 @@ export function Stagger({
   margin = "-10% 0px",
 }: StaggerProps) {
   const ref    = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once, margin: margin as Parameters<typeof useInView>[1]["margin"] });
+  const inView = useInView(ref, { once, margin: margin as UseInViewOptions["margin"]});
 
   const variants: Variants = {
     hidden:  {},
@@ -783,7 +784,7 @@ export function CountUp({
   margin = "-10% 0px",
 }: CountUpProps) {
   const ref       = useRef<HTMLSpanElement>(null);
-  const inView    = useInView(ref, { once, margin: margin as Parameters<typeof useInView>[1]["margin"] });
+  const inView    = useInView(ref, { once, margin: margin as UseInViewOptions["margin"]});
   const reduced   = useReducedMotion();
   const [display, setDisplay] = useState(reduced ? to : from);
 
@@ -860,7 +861,7 @@ export function AnimatedGradientBorder({
       className={cn("relative p-[1px] overflow-hidden", className)}
       style={{ borderRadius: radius, ...style }}
       animate={
-        reduced ? undefined : { "--angle": ["0deg", "360deg"] } as React.CSSProperties
+        reduced ? undefined : ({ "--angle": ["0deg", "360deg"] } as Record<string, string[]>)
       }
       transition={reduced ? undefined : { duration: speed, repeat: Infinity, ease: "linear" }}
     >
